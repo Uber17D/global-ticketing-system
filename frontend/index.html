@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Ticketing Console</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Global Ticketing</p>
+          <h1>Ticketing Console</h1>
+        </div>
+        <div class="health-strip" id="healthStrip">
+          <span class="health-chip muted">Event</span>
+          <span class="health-chip muted">Booking</span>
+          <span class="health-chip muted">Payment</span>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="event-panel" aria-label="Events">
+          <div class="panel-heading">
+            <h2>Events</h2>
+            <button class="icon-button" id="refreshEventsButton" title="Refresh events">R</button>
+          </div>
+          <div class="filter-row">
+            <input id="cityFilter" type="search" placeholder="City" />
+            <input id="categoryFilter" type="search" placeholder="Category" />
+          </div>
+          <div class="event-list" id="eventList"></div>
+        </aside>
+
+        <section class="main-panel" aria-label="Booking workspace">
+          <div class="event-summary" id="eventSummary">
+            <h2>No event selected</h2>
+            <p class="muted-text">Start services and refresh events.</p>
+          </div>
+
+          <div class="seat-toolbar">
+            <div class="legend">
+              <span><i class="swatch available"></i>Available</span>
+              <span><i class="swatch locked"></i>Locked</span>
+              <span><i class="swatch booked"></i>Booked</span>
+            </div>
+            <button id="refreshAvailabilityButton" disabled>Refresh seats</button>
+          </div>
+
+          <div class="seat-grid" id="seatGrid"></div>
+        </section>
+
+        <aside class="action-panel" aria-label="Actions">
+          <section class="control-block">
+            <h2>Customer</h2>
+            <label for="userIdInput">User ID</label>
+            <input id="userIdInput" type="text" />
+          </section>
+
+          <section class="control-block">
+            <h2>Selection</h2>
+            <dl class="selection-list">
+              <div><dt>Event</dt><dd id="selectedEventText">None</dd></div>
+              <div><dt>Seat</dt><dd id="selectedSeatText">None</dd></div>
+              <div><dt>Price</dt><dd id="selectedPriceText">None</dd></div>
+            </dl>
+            <div class="button-stack">
+              <button id="lockButton" disabled>Lock seat</button>
+              <button id="bookButton" disabled>Book seat</button>
+              <button id="waitlistButton" disabled>Join waitlist</button>
+            </div>
+          </section>
+
+          <section class="control-block">
+            <h2>Booking</h2>
+            <dl class="selection-list">
+              <div><dt>Lock</dt><dd id="lockText">None</dd></div>
+              <div><dt>Booking</dt><dd id="bookingText">None</dd></div>
+              <div><dt>Payment</dt><dd id="paymentText">None</dd></div>
+            </dl>
+            <div class="button-stack">
+              <button id="pollBookingButton" disabled>Refresh booking</button>
+              <button id="checkPaymentButton" disabled>Check payment</button>
+              <button id="simulatePaymentButton" disabled>Simulate payment</button>
+            </div>
+          </section>
+
+          <section class="control-block activity-block">
+            <h2>Activity</h2>
+            <div class="activity-log" id="activityLog" aria-live="polite"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+    <script src="/src/app.js"></script>
+  </body>
+</html>

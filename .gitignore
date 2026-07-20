@@ -1,0 +1,15 @@
+target/
+.mvn/apache-maven-*/
+.mvn/*.zip
+.env
+*.env.local
+node_modules/
+coverage/
+dist/
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+*.log

@@ -1,0 +1,10 @@
+.git
+.idea
+*.iml
+target
+**/target
+.mvn/apache-maven-*
+.mvn/*.zip
+node_modules
+**/node_modules
+*.log
